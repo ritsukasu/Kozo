@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Kozo, IT and developer workbench</title>
+  <meta name="description" content="Network, security and developer tools that run entirely in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kozo, IT and developer workbench">
+  <meta property="og:description" content="Subnets, JWTs, hashes, regex, JSON and cron. Everything runs in your browser and nothing is uploaded.">
+  <meta name="theme-color" content="#ebecee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#28292c" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/motion.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/modules.css">
+  <script type="module" src="./js/app.js" blocking="render"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the tool</a>
+  <header class="bar">
+    <div class="bar-in">
+      <div class="zone-tools">
+        <a class="brand" href="./"><svg viewBox="3 3 26 26" aria-hidden="true"><path class="post" d="M3 3h7v19h19v7H3z"/><path class="brace" d="M14 3h15v15h-7v-8h-8z"/></svg><span>Kozo</span></a>
+        <nav id="nav" aria-label="Tools"></nav>
+      </div>
+      <div class="zone-search" id="zone-search"></div>
+      <div class="zone-theme" id="zone-theme"></div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="boot" id="boot">
+      <div class="sk sk-a"></div><div class="sk sk-b"></div><div class="sk sk-c"></div>
+      <p class="boot-help">Still here? Kozo needs JavaScript and a web server. In this folder, run <code>python3 -m http.server 8000</code> and open <code>http://localhost:8000</code>.</p>
+    </div>
+  </main>
+  <footer id="foot"></footer>
+  <div class="toasts" id="toasts" role="region" aria-label="Notifications" aria-live="polite"></div>
+  <div class="sr" id="live" role="status" aria-live="polite"></div>
+</body>
+</html>

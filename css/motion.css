@@ -1,0 +1,65 @@
+/* Only transform, opacity and stroke-dashoffset move. motion.js runs anything new input can interrupt. */
+
+/* 1. Skeleton */
+.sk { position: relative; overflow: hidden; height: 10px; border-radius: 3px; background: var(--rule); }
+.sk::after { content: ""; position: absolute; inset: 0; background: var(--field); opacity: .6; transform: translateX(-100%); animation: pass 1.1s linear infinite; }
+.sk + .sk { margin-top: 12px; }
+.sk-a { width: 40%; } .sk-b { width: 88%; } .sk-c { width: 64%; } .sk-d { width: 76%; }
+@keyframes pass { to { transform: translateX(100%); } }
+
+/* 2. Numbers */
+.num { display: inline-block; font-variant-numeric: tabular-nums; transform-origin: left bottom; }
+
+.digit { display: inline-block; }
+.flash { position: absolute; inset: 0; border-radius: 4px; background: var(--accent-ink); pointer-events: none; }
+tr.on .flash { background: var(--on-accent); }
+td, dd, .list code { position: relative; }
+
+/* 3. Text swap */
+.swap { display: inline-grid; overflow: hidden; vertical-align: bottom; }
+.swap > span { grid-area: 1 / 1; white-space: nowrap; }
+.swap > [data-out] { width: 0; }
+/* Reserves room for the longest label, so a button never changes width mid-swap. */
+.swap[data-size] { justify-items: center; }
+.swap[data-size] > [data-out] { width: auto; }
+.sec-top .swap[data-size] { justify-items: start; } .sec-top .swap:only-child { justify-items: end; }
+.swap[data-size]::after { content: attr(data-size); grid-area: 1 / 1; visibility: hidden; white-space: nowrap; }
+
+/* 4. Icon swap */
+.iswap > g { transform-box: fill-box; transform-origin: center; transition: transform var(--base) var(--ease), opacity var(--base) var(--ease); }
+.iswap > g:last-child, .iswap.on > g:first-child { opacity: 0; transform: scale(.6); }
+.iswap.on > g:last-child { opacity: 1; transform: none; }
+
+/* Buttons give a little under the pointer. */
+.btn:active { transform: scale(.96); }
+
+/* 5. Success check */
+.check { width: 15px; height: 15px; flex: none; color: var(--good); }
+.check path, .drawn path { stroke-dasharray: 24; stroke-dashoffset: 0; }
+.filled path { fill: currentColor; }
+.check path, .iswap.on .drawn path { animation: draw var(--slow) var(--ease) both; }
+@keyframes draw { from { stroke-dashoffset: 24; } }
+
+/* 8. Text reveal */
+.reveal { overflow: hidden; }
+.reveal > span { display: inline-block; max-width: 100%; }
+
+/* 9. Toast timer: motion.js and toast.js run it with WAAPI, so it can restart in place. */
+.toast-timer { transform-origin: left; }
+
+/* Dialogs fade both ways. The element stays displayed until its exit has finished. */
+dialog, dialog::backdrop { opacity: 0; transition: opacity var(--quick) var(--leave), transform var(--quick) var(--leave), overlay var(--quick) allow-discrete, display var(--quick) allow-discrete; }
+dialog { transform: scale(.985); transform-origin: 50% 30%; }
+dialog:not([open]) { pointer-events: none; }
+dialog[open], dialog[open]::backdrop { opacity: 1; transform: none; transition-duration: var(--slow); transition-timing-function: var(--ease); }
+@starting-style { dialog[open], dialog[open]::backdrop { opacity: 0; } dialog[open] { transform: scale(.97); } }
+
+/* Theme change: one even cross-fade. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--slow); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .sk::after { animation: none !important; }
+  .toast-timer { visibility: hidden; }
+}

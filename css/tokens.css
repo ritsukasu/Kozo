@@ -1,0 +1,61 @@
+/* Inter for the interface, JetBrains Mono for data. Both are self-hosted under the SIL Open Font License (fonts/LICENSES.txt). */
+@font-face { font-family: "Inter"; src: url(../fonts/inter-regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url(../fonts/inter-medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Inter"; src: url(../fonts/inter-semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url(../fonts/jetbrains-mono-regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url(../fonts/jetbrains-mono-medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+
+/* light-dark() picks the value for the active theme, so each token is stated once. */
+:root {
+  color-scheme: light dark;
+
+  /* Four surfaces, from the window's edge inward: sidebar, toolbar, side panel, content. */
+  --rail: light-dark(#ebecee, #28292c);
+  --chrome: light-dark(#f6f6f7, #232427);
+  --panel: light-dark(#fafafa, #202124);
+  --field: light-dark(#ffffff, #1b1c1e);
+
+  --ink: light-dark(#1d1d1f, #e9e9eb);
+  --ink-2: light-dark(#54565c, #b0b2b9);
+  --ink-3: light-dark(#666970, #989ba3);
+  --rule: light-dark(#e3e4e7, #313337);
+  --seam: light-dark(#d6d7db, #0f1011);
+  --edge: light-dark(#b9bbc1, #54575e);
+  --stripe: light-dark(rgba(24, 38, 72, .042), rgba(255, 255, 255, .034));
+  --hover: light-dark(rgba(20, 24, 34, .06), rgba(255, 255, 255, .07));
+  --press: light-dark(rgba(20, 24, 34, .11), rgba(255, 255, 255, .12));
+
+  /* One accent. Solid means selected or primary; the wash marks the part of a value that matters. */
+  --accent: light-dark(#2563d9, #2b66d4);
+  --accent-ink: light-dark(#1f58c6, #7fb0ff);
+  --wash: light-dark(#dbe7fd, #22375d);
+  --on-accent: #ffffff;
+  --danger: light-dark(#b3261e, #ff8f85);
+  --danger-wash: light-dark(#fdeeec, #3b2220);
+  --warn: light-dark(#7a4b00, #f0bb62);
+  --warn-wash: light-dark(#fdf4df, #362a14);
+  --good: light-dark(#1b7a3d, #57c97e);
+  --veil: light-dark(rgba(20, 22, 28, .28), rgba(0, 0, 0, .5));
+  --float: 0 0 0 1px light-dark(rgba(20, 24, 34, .14), rgba(255, 255, 255, .13)), 0 10px 32px light-dark(rgba(20, 24, 34, .2), rgba(0, 0, 0, .5));
+
+  --sans: "Inter", system-ui, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  --side: 0px;
+  --gutter: 14px;
+  --inset: env(safe-area-inset-bottom, 0px);
+  --bar: 48px;
+  --head: 52px;
+  --row: 28px;
+  --radius: 6px;
+
+  --quick: 120ms;
+  --base: 200ms;
+  --slow: 300ms;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --leave: cubic-bezier(.4, 0, 1, 1);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+@media (min-width: 1024px) { :root { --side: 212px; --bar: 0px; } }
+@media (max-width: 768px), (pointer: coarse) { :root { --row: 44px; } }
